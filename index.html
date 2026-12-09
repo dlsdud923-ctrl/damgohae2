@@ -17,17 +17,17 @@
       theme: {
         extend: {
           colors: {
-            cream: '#FAF8F5',
+            cream: '#FAF7F2',
             surface: '#FFFFFF',
-            beige: '#EAE2D7',
-            beigeSoft: '#F3EEE7',
-            wood: '#8C6D53',
-            woodDark: '#6E533D',
-            espresso: '#3E342C',
+            beige: '#EDE6DC',
+            beigeSoft: '#F4EFE8',
+            wood: '#A67C52',
+            woodDark: '#7C5C44',
+            espresso: '#3B2F27',
             sage: '#587A5C',
             sageLight: '#EBF2EC',
-            warmBorder: '#E5DDD2',
-            warmSub: '#7B6F65'
+            warmBorder: '#E6DDD1',
+            warmSub: '#7D6F64'
           },
           fontFamily: {
             sans: ['"Noto Sans KR"', 'Inter', 'sans-serif']
@@ -41,8 +41,8 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     body {
-      background-color: #EFECE6;
-      color: #3E342C;
+      background-color: #EFEAE2;
+      color: #3B2F27;
       -webkit-tap-highlight-color: transparent;
     }
     @keyframes slideUp {
@@ -74,11 +74,11 @@
             <h1 class="text-xl font-bold tracking-tight text-espresso">담고해2</h1>
             <span class="inline-flex items-center rounded-full bg-beige px-2.5 py-0.5 text-[11px] font-semibold text-woodDark">하루숨 살림 레시피</span>
           </div>
-          <p id="header-subtitle" class="mt-1 text-xs text-warmSub">영상 속 집밥 노하우, 주방에서 바로 꺼내 쓰세요</p>
+          <p id="header-subtitle" class="mt-1 text-xs text-warmSub">10분 만에 준비하는 현실 집밥, 주방에서 바로 꺼내 쓰세요</p>
         </div>
-        <!-- 이번 주 비우기 버튼 (이번 주 집밥 탭에서만 노출) -->
-        <button id="btn-clear-weekly" onclick="clearWeeklyPlan()" class="hidden shrink-0 text-xs font-semibold text-warmSub hover:text-espresso bg-beige/80 active:bg-beige px-3 py-1.5 rounded-xl transition">
-          이번 주 비우기
+        <!-- 비우기 버튼 (이번 주 집밥 탭에서만 노출) -->
+        <button id="btn-clear-weekly" onclick="clearWeeklyPlan()" class="hidden shrink-0 text-xs font-bold text-woodDark bg-beige active:bg-warmBorder px-3.5 py-2 rounded-xl transition">
+          비우기
         </button>
       </div>
     </header>
@@ -89,25 +89,25 @@
     </main>
 
     <!-- ==================== 하단 고정 3탭 내비게이션 ==================== -->
-    <nav id="bottom-nav" class="fixed bottom-0 left-1/2 -translate-x-1/2 z-30 w-full max-w-md bg-cream/95 backdrop-blur-md border-t border-warmBorder px-3 py-2 shadow-[0_-4px_16px_rgba(62,52,44,0.05)]">
+    <nav id="bottom-nav" class="fixed bottom-0 left-1/2 -translate-x-1/2 z-30 w-full max-w-md bg-cream/95 backdrop-blur-md border-t border-warmBorder px-3 py-2 shadow-[0_-4px_16px_rgba(59,47,39,0.06)]">
       <div class="grid grid-cols-3 gap-1.5">
         <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center py-2.5 rounded-2xl transition active:scale-95">
-          <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.25 9.75V19.5A1.5 1.5 0 006.75 21h10.5a1.5 1.5 0 001.5-1.5V9.75" />
           </svg>
           <span class="text-xs font-bold">홈</span>
         </button>
 
         <button onclick="switchTab('kitchen')" id="nav-kitchen" class="relative flex flex-col items-center justify-center py-2.5 rounded-2xl transition active:scale-95">
-          <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 4.5h13.5a.75.75 0 01.75.75v15.19a.75.75 0 01-1.2.6L12 16.5l-6.3 4.54a.75.75 0 01-1.2-.6V5.25a.75.75 0 01.75-.75z" />
           </svg>
           <span class="text-xs font-bold">내 주방</span>
-          <span id="badge-kitchen" class="hidden absolute top-1.5 right-6 min-w-[18px] h-[18px] px-1 rounded-full bg-wood text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          <span id="badge-kitchen" class="hidden absolute top-1.5 right-6 min-w-[18px] h-[18px] px-1 rounded-full bg-woodDark text-white text-[10px] font-bold flex items-center justify-center">0</span>
         </button>
 
         <button onclick="switchTab('weekly')" id="nav-weekly" class="relative flex flex-col items-center justify-center py-2.5 rounded-2xl transition active:scale-95">
-          <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 2.75v2.5M16 2.75v2.5M3.75 8.75h16.5M5.25 5.25h13.5A1.5 1.5 0 0120.25 6.75v12a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-12a1.5 1.5 0 011.5-1.5z" />
           </svg>
           <span class="text-xs font-bold">이번 주 집밥</span>
@@ -120,14 +120,14 @@
     <div id="detail-overlay" class="hidden fixed inset-0 z-40 mx-auto w-full max-w-md bg-cream flex flex-col animate-fade-in">
       <!-- 상세 상단 바 -->
       <div class="sticky top-0 z-10 flex items-center justify-between bg-cream/95 backdrop-blur-sm border-b border-warmBorder/80 px-4 py-3">
-        <button onclick="closeRecipeDetail()" class="flex items-center gap-1 py-1.5 px-2 -ml-1 rounded-xl text-espresso active:bg-beige transition">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button onclick="closeRecipeDetail()" class="flex items-center gap-1 py-2 px-2.5 -ml-1 rounded-xl text-espresso active:bg-beige transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
           </svg>
           <span class="text-sm font-bold">뒤로</span>
         </button>
         <div id="detail-top-right" class="flex items-center gap-2">
-          <!-- 카테고리 뱃지 및 외부 레시피 삭제 버튼 -->
+          <!-- 카테고리 뱃지 / 외부 레시피 수정·삭제 -->
         </div>
       </div>
 
@@ -136,8 +136,8 @@
         <!-- 동적 렌더링 -->
       </div>
 
-      <!-- 상세 하단 고정 액션 바 (큰 버튼 3개) -->
-      <div id="detail-bottom-bar" class="fixed bottom-0 left-1/2 -translate-x-1/2 z-50 w-full max-w-md bg-cream/95 backdrop-blur-md border-t border-warmBorder px-4 py-3 shadow-[0_-4px_16px_rgba(62,52,44,0.06)]">
+      <!-- 상세 하단 고정 액션 바 (젖은 손도 누르기 쉬운 큼직한 3버튼) -->
+      <div id="detail-bottom-bar" class="fixed bottom-0 left-1/2 -translate-x-1/2 z-50 w-full max-w-md bg-cream/95 backdrop-blur-md border-t border-warmBorder px-4 py-3 shadow-[0_-4px_16px_rgba(59,47,39,0.06)]">
         <!-- 동적 렌더링 -->
       </div>
     </div>
@@ -163,20 +163,20 @@
           <button onclick="closeOverrideModal()" class="py-3.5 rounded-2xl bg-beige text-espresso text-xs font-bold active:scale-95 transition">
             취소
           </button>
-          <button onclick="saveRecipeOverride()" class="col-span-2 py-3.5 rounded-2xl bg-wood text-white text-sm font-bold active:bg-woodDark transition">
+          <button onclick="saveRecipeOverride()" class="col-span-2 py-3.5 rounded-2xl bg-woodDark text-white text-sm font-bold active:opacity-90 transition">
             내 버전 저장하기
           </button>
         </div>
       </div>
     </div>
 
-    <!-- ==================== 외부 레시피 복사·붙여넣기 추가 모달 ==================== -->
+    <!-- ==================== 외부 레시피 추가 모달 (2가지 탭: 링크만 간편 저장 / 텍스트 복사·붙여넣기) ==================== -->
     <div id="external-modal" class="hidden fixed inset-0 z-50 mx-auto w-full max-w-md bg-espresso/45 backdrop-blur-[2px] flex items-end animate-fade-in">
       <div class="w-full max-h-[92vh] bg-cream rounded-t-3xl flex flex-col shadow-2xl animate-slide-up">
         <div class="flex items-center justify-between px-5 pt-5 pb-3 border-b border-warmBorder">
           <div>
-            <h3 id="external-modal-title" class="text-base font-bold text-espresso">외부 레시피 복사·추가</h3>
-            <p class="text-xs text-warmSub mt-0.5">유튜브·인스타·블로그·카톡 글을 통째로 붙여넣으세요</p>
+            <h3 id="external-modal-title" class="text-base font-bold text-espresso">외부 레시피 추가</h3>
+            <p class="text-xs text-warmSub mt-0.5">인스타·유튜브 링크만 담거나 본문을 복사해 정리하세요</p>
           </div>
           <button onclick="closeExternalModal()" class="p-2 rounded-xl text-warmSub hover:bg-beige">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -185,83 +185,119 @@
           </button>
         </div>
 
-        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
-          <!-- 통째로 붙여넣기 영역 -->
-          <div class="bg-beigeSoft rounded-2xl p-3.5 space-y-2.5 border border-warmBorder/80">
-            <div class="flex items-center justify-between">
-              <label class="text-xs font-bold text-espresso">1. 복사한 레시피 글 붙여넣기</label>
-              <button type="button" onclick="fillExampleExternalText()" class="text-[11px] font-bold text-woodDark underline underline-offset-2 active:opacity-70">
-                예시 텍스트 붙여넣기
-              </button>
-            </div>
-            <textarea id="ext-raw-text" rows="4" placeholder="여기에 유튜브 설명란, 인스타 본문, 카톡 레시피 등을 그대로 붙여넣고 아래 [자동 정리하기]를 눌러보세요."
-              class="w-full rounded-xl bg-white border border-warmBorder p-3 text-xs text-espresso placeholder:text-warmSub/70 focus:outline-none focus:border-wood resize-none"></textarea>
-            <button type="button" onclick="parseExternalRawText()" class="w-full py-2.5 rounded-xl bg-espresso text-cream text-xs font-bold active:scale-[0.99] transition flex items-center justify-center gap-1.5">
-              <span>✨</span> 자동 정리하기 (제목·재료·순서·링크 분리)
+        <!-- 2가지 모드 전환 탭 -->
+        <div class="px-5 pt-3.5">
+          <div class="grid grid-cols-2 gap-1.5 bg-beige p-1 rounded-2xl">
+            <button id="ext-mode-link" onclick="setExternalModalMode('link')" class="py-2.5 rounded-xl text-xs font-bold transition">
+              🔗 링크만 간편 저장
+            </button>
+            <button id="ext-mode-text" onclick="setExternalModalMode('text')" class="py-2.5 rounded-xl text-xs font-bold transition">
+              📋 텍스트 복사·붙여넣기
             </button>
           </div>
+        </div>
 
-          <!-- 정리된 입력 폼 -->
-          <div class="space-y-3">
-            <p class="text-xs font-bold text-woodDark">2. 정리된 내용 확인 및 다듬기</p>
-
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+          <!-- 모드 1: 링크만 간편 저장 (인스타/유튜브용) -->
+          <div id="ext-panel-link" class="space-y-3.5">
+            <div class="bg-beigeSoft border border-warmBorder/80 rounded-2xl p-3.5 text-xs text-woodDark leading-relaxed">
+              💡 본문 복사가 안 되는 <strong>인스타그램 릴스·게시물</strong>이나 <strong>유튜브 링크</strong>는 제목과 링크만 가볍게 담아두고 바로가기로 확인하세요.
+            </div>
             <div>
-              <label class="block text-[11px] font-semibold text-warmSub mb-1">레시피 제목 *</label>
-              <input id="ext-title" type="text" placeholder="예: 초간단 참치마요 깻잎 덮밥"
-                class="w-full rounded-xl bg-white border border-warmBorder px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-wood" />
+              <label class="block text-[11px] font-bold text-warmSub mb-1">레시피 제목 *</label>
+              <input id="link-title" type="text" placeholder="예: 인스타에서 본 양배추 참치전"
+                class="w-full rounded-xl bg-white border border-warmBorder px-3.5 py-3 text-sm text-espresso focus:outline-none focus:border-woodDark" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-warmSub mb-1">링크 주소 (URL) *</label>
+              <input id="link-url" type="url" placeholder="https://www.instagram.com/..."
+                class="w-full rounded-xl bg-white border border-warmBorder px-3.5 py-3 text-sm text-espresso focus:outline-none focus:border-woodDark" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-warmSub mb-1">카테고리</label>
+              <select id="link-category" class="w-full rounded-xl bg-white border border-warmBorder px-3.5 py-3 text-sm text-espresso focus:outline-none focus:border-woodDark">
+                <option value="간단레시피">간단레시피</option>
+                <option value="밑반찬">밑반찬</option>
+                <option value="집밥 밀키트">집밥 밀키트</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-warmSub mb-1">한 줄 메모 (선택)</label>
+              <input id="link-memo" type="text" placeholder="예: 계란 2알 + 양배추 듬뿍, 주말 아침에 해보기"
+                class="w-full rounded-xl bg-white border border-warmBorder px-3.5 py-3 text-sm text-espresso focus:outline-none focus:border-woodDark" />
+            </div>
+          </div>
+
+          <!-- 모드 2: 텍스트 복사·붙여넣기 -->
+          <div id="ext-panel-text" class="hidden space-y-4">
+            <div class="bg-beigeSoft rounded-2xl p-3.5 space-y-2.5 border border-warmBorder/80">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-espresso">1. 복사한 레시피 글 붙여넣기</label>
+                <button type="button" onclick="fillExampleExternalText()" class="text-[11px] font-bold text-woodDark underline underline-offset-2 active:opacity-70">
+                  예시 채우기
+                </button>
+              </div>
+              <textarea id="ext-raw-text" rows="4" placeholder="유튜브 설명란, 블로그, 카톡 레시피 글을 통째로 붙여넣고 아래 [자동 정리하기]를 눌러보세요."
+                class="w-full rounded-xl bg-white border border-warmBorder p-3 text-xs text-espresso placeholder:text-warmSub/70 focus:outline-none focus:border-woodDark resize-none"></textarea>
+              <button type="button" onclick="parseExternalRawText()" class="w-full py-2.5 rounded-xl bg-espresso text-cream text-xs font-bold active:scale-[0.99] transition flex items-center justify-center gap-1.5">
+                <span>✨</span> 자동 정리하기 (제목·재료·순서·링크 분리)
+              </button>
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-[11px] font-semibold text-warmSub mb-1">카테고리</label>
-                <select id="ext-category" class="w-full rounded-xl bg-white border border-warmBorder px-3 py-2.5 text-sm text-espresso focus:outline-none focus:border-wood">
-                  <option value="간단레시피">간단레시피</option>
-                  <option value="밑반찬">밑반찬</option>
-                  <option value="집밥 밀키트">집밥 밀키트</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-warmSub mb-1">조리 시간</label>
-                <input id="ext-time" type="text" placeholder="예: 10분"
-                  class="w-full rounded-xl bg-white border border-warmBorder px-3 py-2.5 text-sm text-espresso focus:outline-none focus:border-wood" />
-              </div>
-            </div>
+            <div class="space-y-3">
+              <p class="text-xs font-bold text-woodDark">2. 정리된 내용 확인 및 다듬기</p>
 
-            <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-[11px] font-semibold text-warmSub mb-1">보관법</label>
-                <input id="ext-storage" type="text" placeholder="예: 바로먹기 / 냉장 3일"
-                  class="w-full rounded-xl bg-white border border-warmBorder px-3 py-2.5 text-sm text-espresso focus:outline-none focus:border-wood" />
+                <label class="block text-[11px] font-semibold text-warmSub mb-1">레시피 제목 *</label>
+                <input id="ext-title" type="text" placeholder="예: 초간단 참치마요 깻잎 덮밥"
+                  class="w-full rounded-xl bg-white border border-warmBorder px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-woodDark" />
               </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-semibold text-warmSub mb-1">카테고리</label>
+                  <select id="ext-category" class="w-full rounded-xl bg-white border border-warmBorder px-3 py-2.5 text-sm text-espresso focus:outline-none focus:border-woodDark">
+                    <option value="간단레시피">간단레시피</option>
+                    <option value="밑반찬">밑반찬</option>
+                    <option value="집밥 밀키트">집밥 밀키트</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-warmSub mb-1">조리 시간</label>
+                  <input id="ext-time" type="text" placeholder="예: 10분"
+                    class="w-full rounded-xl bg-white border border-warmBorder px-3 py-2.5 text-sm text-espresso focus:outline-none focus:border-woodDark" />
+                </div>
+              </div>
+
               <div>
                 <label class="block text-[11px] font-semibold text-warmSub mb-1">출처 링크 (선택)</label>
                 <input id="ext-url" type="url" placeholder="https://..."
-                  class="w-full rounded-xl bg-white border border-warmBorder px-3 py-2.5 text-sm text-espresso focus:outline-none focus:border-wood" />
+                  class="w-full rounded-xl bg-white border border-warmBorder px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-woodDark" />
               </div>
-            </div>
 
-            <div>
-              <label class="block text-[11px] font-semibold text-warmSub mb-1">재료 목록 (한 줄에 하나씩)</label>
-              <textarea id="ext-ingredients" rows="4" placeholder="참치캔 1개&#10;깻잎 5장&#10;마요네즈 2큰술"
-                class="w-full rounded-xl bg-white border border-warmBorder p-3 text-xs text-espresso focus:outline-none focus:border-wood"></textarea>
-            </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-warmSub mb-1">재료 목록 (한 줄에 하나씩)</label>
+                <textarea id="ext-ingredients" rows="4" placeholder="참치캔 1개&#10;깻잎 5장&#10;마요네즈 2큰술"
+                  class="w-full rounded-xl bg-white border border-warmBorder p-3 text-xs text-espresso focus:outline-none focus:border-woodDark"></textarea>
+              </div>
 
-            <div>
-              <label class="block text-[11px] font-semibold text-warmSub mb-1">조리 순서 (한 줄에 한 단계씩)</label>
-              <textarea id="ext-steps" rows="4" placeholder="1. 참치 기름을 빼고 마요네즈와 섞어요.&#10;2. 따뜻한 밥 위에 깻잎과 참치를 올려요."
-                class="w-full rounded-xl bg-white border border-warmBorder p-3 text-xs text-espresso focus:outline-none focus:border-wood"></textarea>
-            </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-warmSub mb-1">조리 순서 (한 줄에 한 단계씩)</label>
+                <textarea id="ext-steps" rows="4" placeholder="1. 참치 기름을 빼고 마요네즈와 섞어요.&#10;2. 따뜻한 밥 위에 깻잎과 참치를 올려요."
+                  class="w-full rounded-xl bg-white border border-warmBorder p-3 text-xs text-espresso focus:outline-none focus:border-woodDark"></textarea>
+              </div>
 
-            <div>
-              <label class="block text-[11px] font-semibold text-warmSub mb-1">나만의 메모 (선택)</label>
-              <input id="ext-memo" type="text" placeholder="예: 다음엔 청양고추 조금 추가하기"
-                class="w-full rounded-xl bg-white border border-warmBorder px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-wood" />
+              <div>
+                <label class="block text-[11px] font-semibold text-warmSub mb-1">나만의 메모 (선택)</label>
+                <input id="ext-memo" type="text" placeholder="예: 다음엔 청양고추 조금 추가하기"
+                  class="w-full rounded-xl bg-white border border-warmBorder px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-woodDark" />
+              </div>
             </div>
           </div>
         </div>
 
         <div class="p-4 border-t border-warmBorder bg-cream">
-          <button onclick="saveExternalRecipe()" class="w-full py-3.5 rounded-2xl bg-wood text-white text-sm font-bold active:bg-woodDark transition">
+          <button onclick="saveExternalRecipe()" class="w-full py-3.5 rounded-2xl bg-woodDark text-white text-sm font-bold active:opacity-90 transition">
             내 주방에 저장하기
           </button>
         </div>
@@ -286,7 +322,7 @@
           <!-- 동적 렌더링 -->
         </div>
         <div class="p-4 border-t border-warmBorder bg-cream">
-          <button onclick="closeWeeklyPicker()" class="w-full py-3.5 rounded-2xl bg-wood text-white text-sm font-bold active:bg-woodDark transition">
+          <button onclick="closeWeeklyPicker()" class="w-full py-3.5 rounded-2xl bg-woodDark text-white text-sm font-bold active:opacity-90 transition">
             선택 완료
           </button>
         </div>
@@ -295,7 +331,7 @@
 
     <!-- ==================== 토스트 알림 ==================== -->
     <div class="pointer-events-none fixed bottom-24 left-1/2 -translate-x-1/2 z-[70] w-full max-w-[400px] px-4 flex justify-center">
-      <div id="toast-box" class="hidden bg-espresso/95 text-cream text-xs font-medium px-4 py-3 rounded-2xl shadow-lg text-center"></div>
+      <div id="toast-box" class="hidden bg-espresso/95 text-cream text-xs font-medium px-4 py-3 rounded-2xl shadow-lg text-center leading-relaxed"></div>
     </div>
 
   </div>
@@ -303,244 +339,220 @@
   <!-- ==================== 애플리케이션 스크립트 ==================== -->
   <script>
     /* ----------------------------------------------------------------
-       1. 기본 데이터: 연결 주방템 & 하루숨 공식 레시피 6종
+       1. 연결 주방템 데이터 (추후 실제 링크 연결 가능)
        ---------------------------------------------------------------- */
     const KITCHEN_ITEMS = {
-      item_steamer_glass: {
-        id: 'item_steamer_glass',
-        name: '전자레인지용 실리콘 찜기 / 내열유리 용기',
-        reason: '수분이 날아가지 않고 채소와 계란이 촉촉하게 익어요',
-        altTip: '집에 있는 일반 내열유리 그릇에 랩을 씌워 구멍을 뚫어 쓰셔도 돼요',
-        badge: '실제 사용',
-        emoji: '🥣'
-      },
-      item_deep_pan: {
-        id: 'item_deep_pan',
-        name: '28cm 깊은 코팅 프라이팬',
-        reason: '숙주처럼 부피가 큰 재료도 넘치지 않고 한 번에 볶기 편해요',
-        altTip: '일반 궁중팬이나 바닥이 넓은 냄비로도 충분해요',
-        badge: '제휴 링크',
-        emoji: '🍳'
-      },
-      item_banchan_box: {
-        id: 'item_banchan_box',
-        name: '모듈형 반찬 밀폐용기 세트',
-        reason: '냉장고에 깔끔하게 쌓이고 간장 양념 냄새 배임이 적어요',
-        altTip: '유리 밀폐용기라면 어떤 크기든 괜찮아요',
-        badge: '실제 사용',
-        emoji: '🥡'
-      },
-      item_freezer_fit: {
-        id: 'item_freezer_fit',
-        name: '프리저핏 냉동 소분 용기',
-        reason: '얇고 납작하게 얼릴 수 있어 평일 해동 시간이 절반으로 줄어요',
-        altTip: '지퍼백에 납작하게 펴서 공기를 빼고 얼리셔도 좋아요',
-        badge: '제휴 링크',
+      k_silicone_cube: {
+        id: 'k_silicone_cube',
+        name: '실리콘 냉동 소분 큐브틀',
+        reason: '햄버거스테이크나 남은 생크림을 1회분씩 얼려두면 요리할 때 하나씩 꺼내 쓰기 정말 편해요.',
+        altTip: '종이호일 위에 소분해 쟁반째 얼린 뒤 지퍼백에 옮겨 담아도 좋아요.',
+        badge: '직접 사용',
+        link: '#',
         emoji: '🧊'
       },
-      item_paper_tray: {
-        id: 'item_paper_tray',
-        name: '종이호일 & 스텐 밧드 세트',
-        reason: '야채말이를 돌돌 말아 급속 냉동할 때 모양이 흐트러지지 않아요',
-        altTip: '종이호일만 넓게 깔고 일반 접시에 올려 얼리셔도 돼요',
-        badge: '실제 사용',
-        emoji: '🧻'
+      k_container_300: {
+        id: 'k_container_300',
+        name: '300ml 내열 냉동 소분 용기',
+        reason: '고구마를 미리 쪄서 300ml씩 냉동해 두면 고구마전이나 고구마스프 만들 때 계량 없이 딱 맞아요.',
+        altTip: '일반 내열유리 용기나 냉동용 지퍼백에 1회분씩 담아두셔도 충분해요.',
+        badge: '직접 사용',
+        link: '#',
+        emoji: '🥣'
+      },
+      k_pot: {
+        id: 'k_pot',
+        name: '미니 편수냄비 (1~2인용)',
+        reason: '소분해 둔 볼어묵으로 사이드 오뎅탕이나 1인용 계란국을 후딱 끓일 때 손이 제일 자주 가요.',
+        altTip: '집에 있는 가장 작은 국냄비나 라면 냄비를 활용하시면 됩니다.',
+        badge: '직접 사용',
+        link: '#',
+        emoji: '🍲'
+      },
+      k_slicer: {
+        id: 'k_slicer',
+        name: '미니 야채 슬라이서',
+        reason: '비빔국수용 오이와 양파를 균일하고 얇게 썰어두면 15분 만에 아삭하게 절여져요.',
+        altTip: '일반 식칼로 최대한 얇게 채 썰어 사용하셔도 됩니다.',
+        badge: '직접 사용',
+        link: '#',
+        emoji: '🔪'
       }
     };
 
+    /* ----------------------------------------------------------------
+       2. 하루숨 공식 레시피 5가지 (영상: 10분만에 준비하는 집밥 레시피 5가지)
+       ---------------------------------------------------------------- */
     const OFFICIAL_RECIPES = [
       {
-        id: 'rec_1',
-        title: '단호박 브로콜리 한 끼',
+        id: 'r_yubu_gimbap',
+        title: '유부꼬마김밥 & 미니오뎅탕',
         category: '간단레시피',
-        tags: ['#10분완성', '#전자레인지'],
+        tags: ['#10분완성', '#아이밥'],
         time: '10분',
-        storage: '냉장 2일',
+        storage: '볼어묵 미리 소분',
         servings: '1~2인분',
-        timestamp: '2:35',
-        videoLabel: '단호박 손질 & 전자레인지 시간',
-        accentBg: 'from-[#F4E9D8] to-[#EAE0D0]',
-        icon: '🎃',
-        summary: '불 앞에서 땀 뺄 필요 없이, 전자레인지 하나로 촉촉하게 완성하는 든든한 건강 한 끼예요.',
+        emoji: '🍙',
+        youtubeUrl: 'https://youtu.be/mVHjIE_Lz_s?t=25',
+        timestamp: '00:25',
+        accentBg: 'from-[#F4ECDF] to-[#EAE0D0]',
+        summary: '학교 다녀온 아이 간식이나 간단한 한 끼로 딱 좋은, 상추와 유부를 넣은 담백한 꼬마김밥과 미니 오뎅탕',
         ingredients: [
-          '미니 단호박 1/2통 (한입 크기)',
-          '브로콜리 1/2송이',
-          '물 2큰술',
-          '올리브오일 1큰술',
-          '소금·후추 약간'
+          '김밥용 김 (반으로 자르기)',
+          '밥 (소금·참기름·통깨 밑간)',
+          '상추',
+          '조미유부 (가운데 잘라 사각형으로)',
+          '파프리카, 오이 (얇게 채 썰기)',
+          '단무지, 게맛살',
+          '사이드: 소분해 둔 볼어묵, 어묵탕 육수'
         ],
         isMealkit: false,
         steps: [
-          '단호박은 씨를 빼고 한입 크기로 썰어 내열유리 용기나 실리콘 찜기에 담아요.',
-          '물 2큰술을 넣고 뚜껑을 살짝 덮어 전자레인지에 4분 돌려주세요.',
-          '손질한 브로콜리를 위에 올리고 2분 더 돌립니다.',
-          '올리브오일과 소금·후추를 가볍게 뿌려 마무리해요.'
+          '파프리카와 오이는 얇게 채 썰고, 유부는 가운데를 잘라 네모나게 펴서 준비합니다.',
+          '밥에 소금, 참기름, 통깨를 넣고 고루 섞어 밑간합니다.',
+          '반으로 자른 김 위에 밥을 얇게 펴고 상추와 유부를 올립니다.',
+          '야채, 단무지, 게맛살을 올려 상추로 먼저 한 번 감싼 뒤 김을 돌돌 말아줍니다.',
+          '미리 소분해 둔 볼어묵을 데워 미니 어묵탕으로 곁들이면 한 상 완성!'
         ],
-        kitchenItemIds: ['item_steamer_glass']
+        kitchenItemIds: ['k_pot']
       },
       {
-        id: 'rec_2',
-        title: '대패삼겹 숙주볶음',
-        category: '간단레시피',
-        tags: ['#10분완성'],
-        time: '10분',
-        storage: '바로먹기',
-        servings: '2~3인분',
-        timestamp: '1:50',
-        videoLabel: '숙주 물 안 생기게 볶는 타이밍',
-        accentBg: 'from-[#EFE6DC] to-[#E5D7C8]',
-        icon: '🥓',
-        summary: '퇴근 후 반찬 없을 때 꺼내 쓰기 좋은 초스피드 메인 요리. 센 불에 빠르게 볶는 게 핵심이에요.',
-        ingredients: [
-          '대패삼겹살 250g',
-          '숙주나물 1봉지 (300g)',
-          '다진 마늘 1큰술',
-          '굴소스 1.5큰술, 진간장 1큰술',
-          '쪽파·통깨 약간'
-        ],
-        isMealkit: false,
-        steps: [
-          '깊은 팬에 대패삼겹살과 다진 마늘을 넣고 노릇하게 볶아요.',
-          '기름이 너무 많으면 키친타월로 살짝만 닦아냅니다.',
-          '굴소스와 진간장을 팬 가장자리에 둘러 향을 입혀주세요.',
-          '불을 세게 올리고 숙주를 넣어 숨이 살짝만 죽을 때까지 1분 내로 볶아 마무리해요.'
-        ],
-        kitchenItemIds: ['item_deep_pan']
-      },
-      {
-        id: 'rec_3',
-        title: '메추리알 꽈리고추 장조림',
-        category: '밑반찬',
-        tags: [],
-        time: '20분',
-        storage: '냉장 5일',
-        servings: '4~5회분',
-        timestamp: '3:15',
-        videoLabel: '짜지 않은 황금 간장 비율',
-        accentBg: 'from-[#EDE4D8] to-[#E1D4C3]',
-        icon: '🥚',
-        summary: '주말에 한 통 만들어두면 평일 아침·저녁 식탁이 편해지는 기본 밑반찬이에요.',
-        ingredients: [
-          '깐 메추리알 1팩 (약 40알)',
-          '꽈리고추 한 줌',
-          '물 300ml, 진간장 5큰술',
-          '알룰로스(또는 올리고당) 2큰술',
-          '맛술 2큰술, 통마늘 5알'
-        ],
-        isMealkit: false,
-        steps: [
-          '깐 메추리알은 체에 밭쳐 흐르는 물에 가볍게 헹궈 물기를 뺍니다.',
-          '냄비에 물, 진간장, 맛술, 알룰로스, 통마늘을 넣고 먼저 끓여주세요.',
-          '양념이 끓으면 메추리알을 넣고 중불에서 12분간 색이 배도록 조립니다.',
-          '불을 끄기 2분 전에 꽈리고추를 넣어 살짝만 숨을 죽인 뒤 식혀서 보관해요.'
-        ],
-        kitchenItemIds: ['item_banchan_box']
-      },
-      {
-        id: 'rec_4',
-        title: '냉동 닭다리살 양념 밀키트',
+        id: 'r_omurice',
+        title: '오무라이스 & 큐브 햄버거스테이크',
         category: '집밥 밀키트',
-        tags: ['#냉동보관', '#재료소분'],
-        time: '미리 15분 / 먹을 때 10분',
-        storage: '냉동 3주',
-        servings: '3~4끼 분량',
-        timestamp: '4:05',
-        videoLabel: '닭다리살 씻지 않고 소분하는 법',
-        accentBg: 'from-[#F1E7DC] to-[#E6D9CA]',
-        icon: '🍗',
-        summary: '장 본 날 딱 15분만 투자해 납작하게 얼려두면, 평일 저녁 10분 만에 닭다리살 덮밥이 완성돼요.',
+        tags: ['#10분완성', '#아이밥', '#냉동보관'],
+        time: '10분',
+        storage: '함박 냉동 소분',
+        servings: '1인분',
+        emoji: '🍳',
+        youtubeUrl: 'https://youtu.be/mVHjIE_Lz_s?t=207',
+        timestamp: '03:27',
+        accentBg: 'from-[#F5E9D6] to-[#EBDAC2]',
+        summary: '실리콘틀에 얼려 둔 큐브 햄버거스테이크와 굴소스 볶음밥, 부드러운 계란과 특제 소스를 얹은 아이 맞춤 한 그릇',
         ingredients: [
-          '순살 닭다리살 1kg',
-          '키친타월 (핏물·물기 제거용)',
-          '진간장 4큰술, 맛술 2큰술',
-          '올리고당 2큰술, 다진 마늘 1큰술',
-          '후추 약간'
+          '냉동 큐브 햄버거스테이크',
+          '밥 1공기',
+          '다진 마늘, 대파, 다진 야채',
+          '굴소스 약간',
+          '계란 2개',
+          '[소스] 케첩 5T, 돈까스소스 3T',
+          '[소스] 올리고당 1T, 물 50ml, 후추 톡톡'
         ],
         isMealkit: true,
         prepSteps: [
-          '생닭다리살은 물에 씻지 않고(교차오염 방지) 키친타월로 겉면의 핏물과 물기만 꼼꼼히 닦아냅니다.',
-          '한입 크기로 잘라 한 끼 분량(약 250g)씩 프리저핏 소분 용기에 나누어 담아요.',
-          '양념을 골고루 버무린 뒤 공기를 빼고 납작하게 펴서 냉동 보관합니다.'
+          '햄버거스테이크 반죽을 실리콘 큐브틀에 소분해 냉동 보관해 두면 바쁜 날 꺼내 굽기만 하면 됩니다.'
         ],
         cookSteps: [
-          '먹기 반나절 전 냉장실로 옮겨두거나, 급할 땐 찬물에 10분 담가 해동해요.',
-          '달군 팬에 기름을 살짝 두르고 중약불에서 앞뒤로 노릇하게 구워 완성합니다.'
+          '실리콘틀에 얼려 둔 큐브 햄버거스테이크를 팬에 올려 한 번씩 뒤집어가며 노릇하게 익힙니다.',
+          '팬에 마늘과 파를 볶다가 다진 야채, 밥, 굴소스 약간을 넣어 볶은 뒤 그릇에 모양을 잡아 담습니다.',
+          '계란을 풀어 약불에서 천천히 저어가며 부드럽게 익힌 뒤 볶음밥 위에 올립니다.',
+          '케첩 5T, 돈까스소스 3T, 올리고당 1T, 물 50ml, 후추를 섞어 끓인 소스를 부어 완성합니다.'
         ],
-        kitchenItemIds: ['item_freezer_fit']
+        kitchenItemIds: ['k_silicone_cube']
       },
       {
-        id: 'rec_5',
-        title: '5분 전자레인지 계란찜',
+        id: 'r_chadol_bowl',
+        title: '차돌박이 채소덮밥 & 고구마전 & 간단 계란국',
         category: '간단레시피',
-        tags: ['#10분완성', '#전자레인지'],
-        time: '5분',
-        storage: '바로먹기',
-        servings: '1~2인분',
-        timestamp: '0:55',
-        videoLabel: '기포 없이 푸딩처럼 만드는 비율',
-        accentBg: 'from-[#F6EEDB] to-[#ECE1C8]',
-        icon: '🍮',
-        summary: '뚝배기 설거지 걱정 없이, 아침 식탁에 5분 만에 올리는 보들보들한 계란찜이에요.',
+        tags: ['#10분완성', '#냉동보관'],
+        time: '15분',
+        storage: '찐고구마 냉동 활용',
+        servings: '2인분',
+        emoji: '🥩',
+        youtubeUrl: 'https://youtu.be/mVHjIE_Lz_s?t=325',
+        timestamp: '05:25',
+        accentBg: 'from-[#EFE6DC] to-[#E4D6C7]',
+        summary: '신선한 쌈 채소를 듬뿍 얹은 차돌박이 덮밥, 냉동 찐고구마로 뚝딱 부치는 고구마전, 멸치액젓으로 감칠맛 낸 간단 계란국',
         ingredients: [
-          '계란 3알',
-          '물 120ml (계란과 1:1 비율)',
-          '참치액(또는 새우젓) 1작은술',
-          '송송 썬 쪽파 약간',
-          '참기름 몇 방울'
+          '차돌박이, 밥, 참기름',
+          '양파, 깻잎, 부추, 대파',
+          '[덮밥 소스] 간장 1T, 물 1T, 사과식초 1/2T, 설탕 1/2T',
+          '[덮밥 소스] 고춧가루·깨소금 적당히, 청양고추 1개',
+          '[고구마전] 냉동 찐고구마, 계란, 파, 소금 약간',
+          '[계란국] 물 600ml, 멸치액젓 2T, 국간장 1/2T, 계란, 대파, 다시다 조금, 후추'
         ],
         isMealkit: false,
         steps: [
-          '내열유리 용기에 계란 3알과 참치액을 넣고 알끈이 풀리도록 잘 섞어요.',
-          '물 120ml와 쪽파를 넣어 한 번 더 가볍게 저어줍니다.',
-          '뚜껑을 살짝 비스듬히 덮고 전자레인지에서 2분 30초 돌린 뒤 한 번 저어주세요.',
-          '다시 1분 30초~2분 더 돌려 속까지 익히고 참기름을 둘러 마무리해요.'
+          '파, 부추, 깻잎, 양파, 청양고추를 먹기 좋게 썰고 분량의 덮밥 소스를 미리 섞어둡니다.',
+          '[고구마전] 미리 쪄서 냉동해 둔 고구마에 계란, 파, 소금을 넣고 잘 섞어 팬에 노릇하게 부칩니다.',
+          '[계란국] 물 600ml에 멸치액젓 2T, 국간장 1/2T를 넣고 끓으면 계란을 풀어 넣은 뒤 대파, 다시다 조금, 후추로 마무리합니다.',
+          '[덮밥] 차돌박이를 구워 밥 위에 채소와 함께 올리고, 덮밥 소스와 참기름을 둘러 완성합니다.'
         ],
-        kitchenItemIds: ['item_steamer_glass']
+        kitchenItemIds: ['k_container_300']
       },
       {
-        id: 'rec_6',
-        title: '소고기 야채말이 밀키트',
-        category: '집밥 밀키트',
-        tags: ['#냉동보관', '#재료소분'],
-        time: '미리 20분 / 먹을 때 10분',
-        storage: '냉동 2주',
-        servings: '2~3끼 분량',
-        timestamp: '5:12',
-        videoLabel: '부서지지 않게 말아 냉동하는 팁',
-        accentBg: 'from-[#ECE6DE] to-[#DFD6CA]',
-        icon: '🥬',
-        summary: '얼렸을 때 부서지지 않게 두부를 빼고 종이호일로 돌돌 말아 소분해두는 깔끔한 한 끼예요.',
+        id: 'r_bibim_noodle',
+        title: '비빔국수 & 라이스페이퍼 가지튀김',
+        category: '간단레시피',
+        tags: ['#혼밥', '#10분완성'],
+        time: '15분',
+        storage: '오이양파 절임 15분',
+        servings: '1~2인분',
+        emoji: '🍜',
+        youtubeUrl: 'https://youtu.be/mVHjIE_Lz_s?t=447',
+        timestamp: '07:27',
+        accentBg: 'from-[#F3E7DF] to-[#E8D7CC]',
+        summary: '오이·양파 절임 채수까지 넣어 감칠맛이 살아있는 비빔국수와, 라이스페이퍼에 말아 바삭하게 튀긴 별미 가지튀김',
         ingredients: [
-          '샤브샤브용 소고기 300g',
-          '팽이버섯 1봉지, 깻잎 10장',
-          '파프리카·당근 채 썬 것 한 줌',
-          '종이호일',
-          '폰즈소스 또는 참깨드레싱'
+          '소면, 오이, 양파, 닭가슴살(선택)',
+          '[절임] 식초, 소금, 설탕',
+          '[비빔소스] 간장 6T, 오이양파절임 채수 4T, 참기름 4T, 식초 4T',
+          '[비빔소스] 설탕 2~4T, 고춧가루 2T, 참깨 2T, 고추장 듬뿍 1T, 케첩 1T, 다진마늘 1/2T',
+          '[가지튀김] 가지, 소금 약간, 라이스페이퍼, 식용유'
+        ],
+        isMealkit: false,
+        steps: [
+          '오이와 양파를 얇게 슬라이스해 식초·소금·설탕으로 새콤달콤하게 버무려 냉장고에 15분간 절여둡니다.',
+          '절임에서 나온 채수 4T와 분량의 비빔국수 소스 재료를 모두 섞어 양념장을 만듭니다.',
+          '가지를 썰어 소금을 살살 뿌린 뒤, 라이스페이퍼에 싸서 기름에 바삭하게 튀겨냅니다.',
+          '소면을 삶아 찬물에 헹군 뒤 양념장, 절인 오이양파, 닭가슴살을 얹어 가지튀김과 함께 즐깁니다.'
+        ],
+        kitchenItemIds: ['k_slicer']
+      },
+      {
+        id: 'r_tortilla_soup',
+        title: '베이컨 치즈 또띠아 & 고구마스프',
+        category: '집밥 밀키트',
+        tags: ['#브런치', '#냉동보관', '#10분완성'],
+        time: '15분',
+        storage: '고구마·생크림 냉동 소분',
+        servings: '2인분',
+        emoji: '🌯',
+        youtubeUrl: 'https://youtu.be/mVHjIE_Lz_s?t=600',
+        timestamp: '10:00',
+        accentBg: 'from-[#F6EFE2] to-[#EBE0CE]',
+        summary: '주말 브런치로 딱 좋은, 냉동 찐고구마와 소분 생크림으로 끓이는 부드러운 고구마스프와 바삭한 베이컨 치즈 또띠아',
+        ingredients: [
+          '[고구마스프] 찐고구마 1통 (300ml 용기 분량)',
+          '[고구마스프] 우유 500ml, 버터, 양파, 대파',
+          '[고구마스프] 냉동 소분 생크림, 소금 약간',
+          '[또띠아] 또띠아, 베이컨(또는 햄), 계란',
+          '[또띠아] 토마토, 체다치즈, 모짜렐라치즈'
         ],
         isMealkit: true,
         prepSteps: [
-          '종이호일을 넓게 깔고 소고기를 겹치듯 나란히 펼쳐줍니다.',
-          '물기를 뺀 깻잎과 채 썬 야채, 팽이버섯을 올립니다. (냉동 시 부서짐 방지를 위해 두부는 넣지 않아요.)',
-          '종이호일로 김밥 말듯 단단하게 돌돌 말아 양끝을 비틀어 고정한 뒤 스텐 밧드에 올려 냉동합니다.'
+          '찐고구마는 300ml 용기에, 남은 생크림은 소분틀에 미리 냉동 보관해 두면 주말 아침에 5분 만에 스프를 끓일 수 있어요.'
         ],
         cookSteps: [
-          '먹기 직전 냉동 상태에서 꺼내 10분만 살짝 해동하면 칼로 아주 깔끔하게 썰려요.',
-          '실리콘 찜기나 냄비에서 8~10분간 쪄내어 소스와 함께 냅니다.'
+          '[고구마스프] 버터에 양파와 대파를 볶다가, 찐고구마와 우유 500ml를 넣고 곱게 갈아줍니다.',
+          '냉동 소분해 둔 생크림과 소금을 넣고 한소끔 끓여 스프를 완성합니다.',
+          '[또띠아] 팬에 베이컨을 먼저 익히고 계란을 부은 뒤, 익기 전에 바로 또띠아를 올려 잘 붙게 합니다.',
+          '뒤집어서 토마토, 체다치즈, 모짜렐라치즈를 올리고 반으로 접어 치즈가 녹으면 완성!'
         ],
-        kitchenItemIds: ['item_paper_tray', 'item_steamer_glass']
+        kitchenItemIds: ['k_container_300', 'k_silicone_cube']
       }
     ];
 
     /* ----------------------------------------------------------------
-       2. 상태 관리 & LocalStorage (damgohae2_v2_ 완전 분리)
+       3. 상태 관리 & LocalStorage (damgohae2_v3_ 완전 분리)
        ---------------------------------------------------------------- */
     const STORAGE_KEYS = {
-      savedRecipes: 'damgohae2_v2_savedRecipes',
-      cookedRecipes: 'damgohae2_v2_cookedRecipes',
-      savedItems: 'damgohae2_v2_savedItems',
-      weeklyPlan: 'damgohae2_v2_weeklyPlan',
-      customRecipes: 'damgohae2_v2_customRecipes',
-      recipeOverrides: 'damgohae2_v2_recipeOverrides'
+      savedRecipes: 'damgohae2_v3_savedRecipes',
+      cookedRecipes: 'damgohae2_v3_cookedRecipes',
+      savedItems: 'damgohae2_v3_savedItems',
+      weeklyPlan: 'damgohae2_v3_weeklyPlan',
+      customRecipes: 'damgohae2_v3_customRecipes',
+      recipeOverrides: 'damgohae2_v3_recipeOverrides'
     };
 
     function loadStorage(key, fallback) {
@@ -563,18 +575,19 @@
     const state = {
       activeTab: 'home',            // 'home' | 'kitchen' | 'weekly'
       homeCategory: '전체',          // '전체' | '간단레시피' | '밑반찬' | '집밥 밀키트'
-      homeTag: '',                  // '' | '#10분완성' | '#전자레인지' | '#냉동보관' | '#재료소분'
+      homeTag: '',                  // '' | '#10분완성' | '#냉동보관' | '#아이밥' | '#혼밥' | '#브런치'
       searchQuery: '',
       kitchenSubTab: 'uncooked',    // 'uncooked' | 'cooked' | 'items'
       activeRecipeId: null,
       checkedIngredients: {},       // 임시 재료 체크 상태
-      editingExternalId: null,      // 외부 레시피 수정 시 ID
+      externalModalMode: 'link',    // 'link' | 'text'
+      editingExternalId: null,
 
-      // 영구 저장 상태
-      savedRecipes: loadStorage(STORAGE_KEYS.savedRecipes, ['rec_1', 'rec_4']),
+      // 영구 저장 상태 (초기값은 깔끔하게 빈 상태 또는 기본 세팅)
+      savedRecipes: loadStorage(STORAGE_KEYS.savedRecipes, []),
       cookedRecipes: loadStorage(STORAGE_KEYS.cookedRecipes, []),
-      savedItems: loadStorage(STORAGE_KEYS.savedItems, ['item_steamer_glass']),
-      weeklyPlan: loadStorage(STORAGE_KEYS.weeklyPlan, ['rec_1']),
+      savedItems: loadStorage(STORAGE_KEYS.savedItems, []),
+      weeklyPlan: loadStorage(STORAGE_KEYS.weeklyPlan, []),
       customRecipes: loadStorage(STORAGE_KEYS.customRecipes, []),
       recipeOverrides: loadStorage(STORAGE_KEYS.recipeOverrides, {})
     };
@@ -608,7 +621,7 @@
     }
 
     /* ----------------------------------------------------------------
-       3. 토스트 알림
+       4. 토스트 알림 (alert/confirm 미사용)
        ---------------------------------------------------------------- */
     let toastTimer = null;
     function showToast(msg) {
@@ -618,11 +631,11 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         box.classList.add('hidden');
-      }, 2200);
+      }, 2400);
     }
 
     /* ----------------------------------------------------------------
-       4. 핵심 액션 함수
+       5. 핵심 액션 함수
        ---------------------------------------------------------------- */
     function toggleSaveRecipe(recipeId, event) {
       if (event) event.stopPropagation();
@@ -704,29 +717,30 @@
       showToast('이번 주 집밥 목록을 비웠어요');
     }
 
-    function openVideoTimestamp(recipeId) {
-      const rec = getRecipeById(recipeId);
-      if (!rec) return;
-      showToast(`▶ 하루숨 유튜브 ${rec.timestamp} 구간으로 이동해요`);
-    }
-
-    function openExternalSource(url) {
-      if (!url) return;
+    function openExternalUrl(url) {
+      if (!url || url === '#') {
+        showToast('영상 더보기란/좌측 하단에서 확인하거나 추후 링크가 연결됩니다');
+        return;
+      }
       try {
         window.open(url, '_blank', 'noopener,noreferrer');
       } catch (e) {
-        showToast('원본 출처 링크로 이동해요');
+        showToast('새 창으로 링크를 열 수 없어요');
       }
     }
 
     function openItemLink(itemId) {
       const item = KITCHEN_ITEMS[itemId];
       if (!item) return;
-      showToast(`'${item.name}' 상세 안내로 연결해요`);
+      if (!item.link || item.link === '#') {
+        showToast('영상 더보기란/좌측 하단에서 확인하거나 추후 링크가 연결됩니다');
+      } else {
+        openExternalUrl(item.link);
+      }
     }
 
     /* ----------------------------------------------------------------
-       5. 신규 기능 A: 나만의 메모 & 내 버전 수정
+       6. 나만의 메모 & 내 버전 수정
        ---------------------------------------------------------------- */
     function saveQuickMemo(recipeId) {
       const input = document.getElementById('detail-memo-input');
@@ -738,7 +752,6 @@
       }
       state.recipeOverrides[recipeId].memo = memoText;
 
-      // 메모를 저장하면 자동으로 내 주방에 담김
       if (memoText && !state.savedRecipes.includes(recipeId)) {
         state.savedRecipes.push(recipeId);
       }
@@ -763,11 +776,11 @@
         stepsFieldsHtml = `
           <div>
             <label class="block text-xs font-bold text-espresso mb-1.5">1. 미리 준비하기 (한 줄에 한 단계)</label>
-            <textarea id="ov-prep-steps" rows="4" class="w-full rounded-xl bg-white border border-warmBorder p-3 text-xs text-espresso focus:outline-none focus:border-wood">${curPrep}</textarea>
+            <textarea id="ov-prep-steps" rows="3" class="w-full rounded-xl bg-white border border-warmBorder p-3 text-xs text-espresso focus:outline-none focus:border-woodDark">${curPrep}</textarea>
           </div>
           <div>
             <label class="block text-xs font-bold text-espresso mb-1.5">2. 먹을 때 조리하기 (한 줄에 한 단계)</label>
-            <textarea id="ov-cook-steps" rows="3" class="w-full rounded-xl bg-white border border-warmBorder p-3 text-xs text-espresso focus:outline-none focus:border-wood">${curCook}</textarea>
+            <textarea id="ov-cook-steps" rows="4" class="w-full rounded-xl bg-white border border-warmBorder p-3 text-xs text-espresso focus:outline-none focus:border-woodDark">${curCook}</textarea>
           </div>
         `;
       } else {
@@ -775,7 +788,7 @@
         stepsFieldsHtml = `
           <div>
             <label class="block text-xs font-bold text-espresso mb-1.5">조리 순서 (한 줄에 한 단계)</label>
-            <textarea id="ov-steps" rows="5" class="w-full rounded-xl bg-white border border-warmBorder p-3 text-xs text-espresso focus:outline-none focus:border-wood">${curSteps}</textarea>
+            <textarea id="ov-steps" rows="5" class="w-full rounded-xl bg-white border border-warmBorder p-3 text-xs text-espresso focus:outline-none focus:border-woodDark">${curSteps}</textarea>
           </div>
         `;
       }
@@ -786,7 +799,7 @@
         </div>
         <div>
           <label class="block text-xs font-bold text-espresso mb-1.5">재료 목록 (한 줄에 하나씩)</label>
-          <textarea id="ov-ingredients" rows="5" class="w-full rounded-xl bg-white border border-warmBorder p-3 text-xs text-espresso focus:outline-none focus:border-wood">${currentIngs}</textarea>
+          <textarea id="ov-ingredients" rows="5" class="w-full rounded-xl bg-white border border-warmBorder p-3 text-xs text-espresso focus:outline-none focus:border-woodDark">${currentIngs}</textarea>
         </div>
         ${stepsFieldsHtml}
       `;
@@ -821,7 +834,6 @@
           .split('\n').map(s => s.trim()).filter(Boolean);
       }
 
-      // 내 버전 저장 시 자동으로 내 주방에 담기
       if (!state.savedRecipes.includes(recipeId)) {
         state.savedRecipes.push(recipeId);
       }
@@ -847,8 +859,28 @@
     }
 
     /* ----------------------------------------------------------------
-       6. 신규 기능 B: 외부 레시피 복사·붙여넣기 추가 및 자동 정리
+       7. 외부 레시피 추가 (링크만 간편 저장 / 텍스트 복사·붙여넣기)
        ---------------------------------------------------------------- */
+    function setExternalModalMode(mode) {
+      state.externalModalMode = mode;
+      const btnLink = document.getElementById('ext-mode-link');
+      const btnText = document.getElementById('ext-mode-text');
+      const panelLink = document.getElementById('ext-panel-link');
+      const panelText = document.getElementById('ext-panel-text');
+
+      if (mode === 'link') {
+        btnLink.className = 'py-2.5 rounded-xl text-xs font-bold transition bg-white text-espresso shadow-xs';
+        btnText.className = 'py-2.5 rounded-xl text-xs font-bold transition text-warmSub';
+        panelLink.classList.remove('hidden');
+        panelText.classList.add('hidden');
+      } else {
+        btnText.className = 'py-2.5 rounded-xl text-xs font-bold transition bg-white text-espresso shadow-xs';
+        btnLink.className = 'py-2.5 rounded-xl text-xs font-bold transition text-warmSub';
+        panelText.classList.remove('hidden');
+        panelLink.classList.add('hidden');
+      }
+    }
+
     function openExternalModal(editId = null) {
       state.editingExternalId = editId;
       const titleEl = document.getElementById('external-modal-title');
@@ -858,20 +890,35 @@
         const rec = state.customRecipes.find(r => r.id === editId);
         if (!rec) return;
         titleEl.textContent = '직접 추가한 레시피 수정';
-        document.getElementById('ext-title').value = rec.title || '';
-        document.getElementById('ext-category').value = rec.category || '간단레시피';
-        document.getElementById('ext-time').value = rec.time || '';
-        document.getElementById('ext-storage').value = rec.storage || '';
-        document.getElementById('ext-url').value = rec.sourceUrl || '';
-        document.getElementById('ext-ingredients').value = (rec.ingredients || []).join('\n');
-        document.getElementById('ext-steps').value = (rec.steps || []).join('\n');
-        document.getElementById('ext-memo').value = (state.recipeOverrides[rec.id]?.memo) || '';
+        const memo = state.recipeOverrides[rec.id]?.memo || '';
+
+        if (rec.isLinkOnly) {
+          setExternalModalMode('link');
+          document.getElementById('link-title').value = rec.title || '';
+          document.getElementById('link-url').value = rec.sourceUrl || '';
+          document.getElementById('link-category').value = rec.category || '간단레시피';
+          document.getElementById('link-memo').value = memo;
+        } else {
+          setExternalModalMode('text');
+          document.getElementById('ext-title').value = rec.title || '';
+          document.getElementById('ext-category').value = rec.category || '간단레시피';
+          document.getElementById('ext-time').value = rec.time || '';
+          document.getElementById('ext-url').value = rec.sourceUrl || '';
+          document.getElementById('ext-ingredients').value = (rec.ingredients || []).join('\n');
+          document.getElementById('ext-steps').value = (rec.steps || []).join('\n');
+          document.getElementById('ext-memo').value = memo;
+        }
       } else {
-        titleEl.textContent = '외부 레시피 복사·추가';
+        titleEl.textContent = '외부 레시피 추가';
+        setExternalModalMode('link');
+        document.getElementById('link-title').value = '';
+        document.getElementById('link-url').value = '';
+        document.getElementById('link-category').value = '간단레시피';
+        document.getElementById('link-memo').value = '';
+
         document.getElementById('ext-title').value = '';
         document.getElementById('ext-category').value = '간단레시피';
         document.getElementById('ext-time').value = '10분';
-        document.getElementById('ext-storage').value = '바로먹기';
         document.getElementById('ext-url').value = '';
         document.getElementById('ext-ingredients').value = '';
         document.getElementById('ext-steps').value = '';
@@ -904,7 +951,7 @@ https://youtube.com/watch?v=example123
 4. 김가루를 뿌려 맛있게 비벼 먹어요.`;
 
       document.getElementById('ext-raw-text').value = sample;
-      showToast('예시 글을 붙여넣었어요. [자동 정리하기]를 눌러보세요!');
+      showToast('예시 글을 채웠어요. [자동 정리하기]를 눌러보세요!');
     }
 
     function parseExternalRawText() {
@@ -920,7 +967,6 @@ https://youtube.com/watch?v=example123
       const ingredients = [];
       const steps = [];
 
-      // URL 추출
       const urlRegex = /(https?:\/\/[^\s]+)/i;
       const nonUrlLines = [];
 
@@ -935,14 +981,12 @@ https://youtube.com/watch?v=example123
         }
       });
 
-      // 첫 줄을 제목으로 추출
       if (nonUrlLines.length > 0) {
         title = nonUrlLines.shift().replace(/^[\[【<]\s*|\s*[\]】>]$/g, '');
       }
 
-      // 섹션 및 패턴 기반 분류
-      let mode = 'auto'; // 'auto' | 'ing' | 'step'
-      const ingMeasureRegex = /(큰술|작은술|스푼|티스푼|컵|ml|g|kg|개|알|장|쪽|봉지|줌|약간|조금|통|모|단|마리)/i;
+      let mode = 'auto';
+      const ingMeasureRegex = /(큰술|작은술|스푼|티스푼|컵|ml|g|kg|개|알|장|쪽|봉지|줌|약간|조금|통|모|단|마리|T|t)/i;
       const stepNumRegex = /^(\d+[\.\)\-]|①|②|③|④|⑤|⑥|⑦|⑧|step\s*\d+)/i;
 
       nonUrlLines.forEach(line => {
@@ -962,7 +1006,6 @@ https://youtube.com/watch?v=example123
         } else if (mode === 'step') {
           steps.push(line.replace(stepNumRegex, '').trim());
         } else {
-          // 자동 판별
           if (stepNumRegex.test(line) || line.length > 26) {
             steps.push(line.replace(stepNumRegex, '').trim());
           } else if (ingMeasureRegex.test(line)) {
@@ -982,37 +1025,63 @@ https://youtube.com/watch?v=example123
     }
 
     function saveExternalRecipe() {
-      const title = document.getElementById('ext-title').value.trim();
-      if (!title) {
-        showToast('레시피 제목을 입력해 주세요');
-        return;
-      }
+      let title, category, time, storage, sourceUrl, ingredients, steps, memo, isLinkOnly;
 
-      const category = document.getElementById('ext-category').value;
-      const time = document.getElementById('ext-time').value.trim() || '10분';
-      const storage = document.getElementById('ext-storage').value.trim() || '바로먹기';
-      const sourceUrl = document.getElementById('ext-url').value.trim();
-      const ingredients = document.getElementById('ext-ingredients').value
-        .split('\n').map(s => s.trim()).filter(Boolean);
-      const steps = document.getElementById('ext-steps').value
-        .split('\n').map(s => s.trim()).filter(Boolean);
-      const memo = document.getElementById('ext-memo').value.trim();
+      if (state.externalModalMode === 'link') {
+        isLinkOnly = true;
+        title = document.getElementById('link-title').value.trim();
+        sourceUrl = document.getElementById('link-url').value.trim();
+        category = document.getElementById('link-category').value;
+        memo = document.getElementById('link-memo').value.trim();
+        time = '링크 참고';
+        storage = '외부 링크';
+        ingredients = [];
+        steps = [];
+
+        if (!title) {
+          showToast('레시피 제목을 입력해 주세요');
+          return;
+        }
+        if (!sourceUrl) {
+          showToast('링크 주소(URL)를 입력해 주세요');
+          return;
+        }
+      } else {
+        isLinkOnly = false;
+        title = document.getElementById('ext-title').value.trim();
+        if (!title) {
+          showToast('레시피 제목을 입력해 주세요');
+          return;
+        }
+        category = document.getElementById('ext-category').value;
+        time = document.getElementById('ext-time').value.trim() || '10분';
+        storage = '직접 기록';
+        sourceUrl = document.getElementById('ext-url').value.trim();
+        ingredients = document.getElementById('ext-ingredients').value.split('\n').map(s => s.trim()).filter(Boolean);
+        steps = document.getElementById('ext-steps').value.split('\n').map(s => s.trim()).filter(Boolean);
+        memo = document.getElementById('ext-memo').value.trim();
+      }
 
       if (state.editingExternalId) {
         const target = state.customRecipes.find(r => r.id === state.editingExternalId);
         if (target) {
+          target.isLinkOnly = isLinkOnly;
           target.title = title;
           target.category = category;
           target.time = time;
           target.storage = storage;
           target.sourceUrl = sourceUrl;
-          target.ingredients = ingredients.length ? ingredients : ['재료 정보 없음'];
-          target.steps = steps.length ? steps : ['조리 순서 정보 없음'];
+          target.emoji = isLinkOnly ? '🔗' : '📝';
+          target.summary = isLinkOnly
+            ? '링크만 간편 저장해 둔 외부 레시피예요. 아래 버튼으로 원본을 바로 열어보세요.'
+            : '직접 복사·정리해 내 주방에 저장한 레시피예요.';
+          target.ingredients = ingredients;
+          target.steps = steps;
           if (!state.recipeOverrides[target.id]) state.recipeOverrides[target.id] = {};
           state.recipeOverrides[target.id].memo = memo;
         }
-        persistAll();
         const editedId = state.editingExternalId;
+        persistAll();
         closeExternalModal();
         renderApp();
         if (state.activeRecipeId === editedId) renderRecipeDetail(editedId);
@@ -1022,19 +1091,22 @@ https://youtube.com/watch?v=example123
         const newRecipe = {
           id: newId,
           isCustom: true,
+          isLinkOnly,
           title,
           category,
-          tags: ['#직접추가'],
+          tags: [isLinkOnly ? '#링크저장' : '#직접추가'],
           time,
           storage,
           servings: '내 레시피',
+          emoji: isLinkOnly ? '🔗' : '📝',
           sourceUrl,
           accentBg: 'from-[#EFE9E1] to-[#E5DDD2]',
-          icon: '📝',
-          summary: sourceUrl ? '외부에서 복사해 내 주방에 저장한 레시피예요.' : '직접 기록해 둔 나만의 살림 레시피예요.',
-          ingredients: ingredients.length ? ingredients : ['재료 정보 없음'],
+          summary: isLinkOnly
+            ? '링크만 간편 저장해 둔 외부 레시피예요. 아래 버튼으로 원본을 바로 열어보세요.'
+            : '직접 복사·정리해 내 주방에 저장한 레시피예요.',
+          ingredients,
           isMealkit: false,
-          steps: steps.length ? steps : ['조리 순서 정보 없음'],
+          steps,
           kitchenItemIds: []
         };
 
@@ -1049,7 +1121,7 @@ https://youtube.com/watch?v=example123
         state.activeTab = 'kitchen';
         state.kitchenSubTab = 'uncooked';
         renderApp();
-        showToast('내 주방에 외부 레시피를 추가했어요 ✓');
+        showToast('내 주방에 외부 레시피를 저장했어요 ✓');
       }
     }
 
@@ -1066,7 +1138,7 @@ https://youtube.com/watch?v=example123
     }
 
     /* ----------------------------------------------------------------
-       7. 탭 전환 및 필터 제어
+       8. 탭 전환 및 필터 제어
        ---------------------------------------------------------------- */
     function switchTab(tab) {
       state.activeTab = tab;
@@ -1096,7 +1168,7 @@ https://youtube.com/watch?v=example123
     }
 
     /* ----------------------------------------------------------------
-       8. 레시피 상세 오버레이 열기/닫기
+       9. 레시피 상세 오버레이
        ---------------------------------------------------------------- */
     function openRecipeDetail(recipeId) {
       state.activeRecipeId = recipeId;
@@ -1119,7 +1191,7 @@ https://youtube.com/watch?v=example123
     }
 
     /* ----------------------------------------------------------------
-       9. 이번 주 집밥: 내 주방에서 고르기 바텀시트
+       10. 이번 주 집밥: 내 주방에서 고르기 바텀시트
        ---------------------------------------------------------------- */
     function openWeeklyPicker() {
       document.getElementById('picker-modal').classList.remove('hidden');
@@ -1153,7 +1225,7 @@ https://youtube.com/watch?v=example123
           <button onclick="toggleWeeklyRecipe('${rec.id}')" class="w-full flex items-center justify-between p-3.5 rounded-2xl border transition text-left ${isPlanned ? 'bg-sageLight border-sage/40' : 'bg-white border-warmBorder/80'}">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${rec.accentBg} flex items-center justify-center text-lg shrink-0">
-                ${rec.icon}
+                ${rec.emoji}
               </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
@@ -1172,30 +1244,30 @@ https://youtube.com/watch?v=example123
     }
 
     /* ----------------------------------------------------------------
-       10. 전체 화면 렌더링
+       11. 전체 화면 렌더링
        ---------------------------------------------------------------- */
     function renderApp() {
       const subtitleEl = document.getElementById('header-subtitle');
       const clearBtn = document.getElementById('btn-clear-weekly');
 
       if (state.activeTab === 'home') {
-        subtitleEl.textContent = '영상 속 집밥 노하우, 주방에서 바로 꺼내 쓰세요';
+        subtitleEl.textContent = '10분 만에 준비하는 현실 집밥, 주방에서 바로 꺼내 쓰세요';
         clearBtn.classList.add('hidden');
       } else if (state.activeTab === 'kitchen') {
-        subtitleEl.textContent = '담아둔 레시피와 외부 복사 레시피를 한곳에 모아요';
+        subtitleEl.textContent = '담아둔 레시피와 외부 링크·메모를 한곳에 모아요';
         clearBtn.classList.add('hidden');
       } else {
-        subtitleEl.textContent = '이번 주에 해 먹을 메뉴만 가볍게 담아두세요';
+        subtitleEl.textContent = '이번 주에 해 먹을 메뉴만 부담 없이 담아두세요';
         clearBtn.classList.remove('hidden');
       }
 
       ['home', 'kitchen', 'weekly'].forEach(tab => {
         const el = document.getElementById(`nav-${tab}`);
         if (state.activeTab === tab) {
-          el.classList.add('text-woodDark', 'bg-beige/80');
+          el.classList.add('text-woodDark', 'bg-beige');
           el.classList.remove('text-warmSub');
         } else {
-          el.classList.remove('text-woodDark', 'bg-beige/80');
+          el.classList.remove('text-woodDark', 'bg-beige');
           el.classList.add('text-warmSub');
         }
       });
@@ -1230,7 +1302,7 @@ https://youtube.com/watch?v=example123
       }
     }
 
-    /* --- 10-1. 홈 화면 (하루숨 공식 레시피) --- */
+    /* --- 11-1. 홈 화면 --- */
     function getFilteredHomeRecipes() {
       return OFFICIAL_RECIPES.filter(rec => {
         const matchCat = state.homeCategory === '전체' || rec.category === state.homeCategory;
@@ -1238,6 +1310,7 @@ https://youtube.com/watch?v=example123
         const q = state.searchQuery.toLowerCase();
         const matchSearch = !q ||
           rec.title.toLowerCase().includes(q) ||
+          rec.summary.toLowerCase().includes(q) ||
           rec.tags.some(t => t.toLowerCase().includes(q)) ||
           rec.ingredients.some(i => i.toLowerCase().includes(q));
         return matchCat && matchTag && matchSearch;
@@ -1251,7 +1324,7 @@ https://youtube.com/watch?v=example123
       const memoExists = hasMemo(rec.id);
 
       return `
-        <article onclick="openRecipeDetail('${rec.id}')" class="bg-white rounded-3xl border border-warmBorder/80 overflow-hidden shadow-[0_2px_10px_rgba(62,52,44,0.03)] active:scale-[0.99] transition cursor-pointer">
+        <article onclick="openRecipeDetail('${rec.id}')" class="bg-white rounded-3xl border border-warmBorder/80 overflow-hidden shadow-[0_2px_10px_rgba(59,47,39,0.03)] active:scale-[0.99] transition cursor-pointer">
           <div class="relative h-28 bg-gradient-to-br ${rec.accentBg} px-4 py-3.5 flex flex-col justify-between">
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-1.5 flex-wrap">
@@ -1260,11 +1333,11 @@ https://youtube.com/watch?v=example123
                 </span>
                 ${isCooked ? `<span class="px-2.5 py-1 rounded-full bg-sage text-white text-[11px] font-bold">해봤어요 ✓</span>` : ''}
                 ${customVer ? `<span class="px-2 py-1 rounded-full bg-espresso text-cream text-[10px] font-bold">내 버전</span>` : ''}
-                ${memoExists && !customVer ? `<span class="px-2 py-1 rounded-full bg-wood/90 text-white text-[10px] font-bold">메모 있음</span>` : ''}
+                ${memoExists && !customVer ? `<span class="px-2 py-1 rounded-full bg-wood text-white text-[10px] font-bold">메모 있음</span>` : ''}
               </div>
 
               <button onclick="toggleSaveRecipe('${rec.id}', event)" aria-label="내 주방 담기"
-                class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition active:scale-90 ${isSaved ? 'bg-wood text-white shadow-sm' : 'bg-white/90 text-warmSub'}">
+                class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition active:scale-90 ${isSaved ? 'bg-woodDark text-white shadow-sm' : 'bg-white/90 text-warmSub'}">
                 <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 4.5h13.5a.75.75 0 01.75.75v15.19a.75.75 0 01-1.2.6L12 16.5l-6.3 4.54a.75.75 0 01-1.2-.6V5.25a.75.75 0 01.75-.75z" />
                 </svg>
@@ -1272,8 +1345,8 @@ https://youtube.com/watch?v=example123
             </div>
 
             <div class="flex items-end justify-between">
-              <span class="text-3xl leading-none">${rec.icon}</span>
-              <span class="text-[11px] font-semibold text-woodDark bg-white/70 px-2 py-0.5 rounded-lg">
+              <span class="text-3xl leading-none">${rec.emoji}</span>
+              <span class="text-[11px] font-bold text-woodDark bg-white/80 px-2.5 py-0.5 rounded-lg">
                 ▶ ${rec.timestamp}
               </span>
             </div>
@@ -1281,7 +1354,7 @@ https://youtube.com/watch?v=example123
 
           <div class="p-4">
             <h3 class="text-[15px] font-bold text-espresso leading-snug">${rec.title}</h3>
-            <p class="text-xs text-warmSub mt-1 line-clamp-1">${rec.summary}</p>
+            <p class="text-xs text-warmSub mt-1 line-clamp-2 leading-relaxed">${rec.summary}</p>
             <div class="mt-3 flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-beigeSoft text-[11px] font-semibold text-espresso">
@@ -1313,7 +1386,7 @@ https://youtube.com/watch?v=example123
     }
 
     function buildHomeScreen() {
-      const tags = ['#10분완성', '#전자레인지', '#냉동보관', '#재료소분'];
+      const tags = ['#10분완성', '#냉동보관', '#아이밥', '#혼밥', '#브런치'];
       const cats = ['전체', '간단레시피', '밑반찬', '집밥 밀키트'];
       const list = getFilteredHomeRecipes();
 
@@ -1325,17 +1398,17 @@ https://youtube.com/watch?v=example123
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
             </svg>
             <input type="text" value="${state.searchQuery}" oninput="handleSearchInput(this.value)"
-              placeholder="레시피, 재료(예: 단호박, 닭다리살) 검색"
-              class="w-full bg-white border border-warmBorder rounded-2xl pl-10 pr-4 py-3 text-sm text-espresso placeholder:text-warmSub/70 focus:outline-none focus:border-wood transition" />
+              placeholder="레시피, 재료(예: 고구마, 유부, 비빔국수) 검색"
+              class="w-full bg-white border border-warmBorder rounded-2xl pl-10 pr-4 py-3 text-sm text-espresso placeholder:text-warmSub/70 focus:outline-none focus:border-woodDark transition" />
           </div>
 
-          <!-- 상황별 필터 칩 -->
+          <!-- 태그 필터 칩 -->
           <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
             ${tags.map(tag => {
               const active = state.homeTag === tag;
               return `
                 <button onclick="toggleHomeTag('${tag}')"
-                  class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition active:scale-95 ${active ? 'bg-wood text-white' : 'bg-beige text-woodDark'}">
+                  class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition active:scale-95 ${active ? 'bg-woodDark text-white' : 'bg-beige text-woodDark'}">
                   ${tag}
                 </button>
               `;
@@ -1343,7 +1416,7 @@ https://youtube.com/watch?v=example123
           </div>
 
           <!-- 카테고리 탭 4개 -->
-          <div class="grid grid-cols-4 gap-1.5 bg-beige/75 p-1 rounded-2xl">
+          <div class="grid grid-cols-4 gap-1.5 bg-beige/80 p-1 rounded-2xl">
             ${cats.map(cat => {
               const active = state.homeCategory === cat;
               return `
@@ -1368,7 +1441,7 @@ https://youtube.com/watch?v=example123
       `;
     }
 
-    /* --- 10-2. 레시피 상세 화면 --- */
+    /* --- 11-2. 레시피 상세 화면 --- */
     function renderRecipeDetail(recipeId) {
       const rec = getRecipeById(recipeId);
       if (!rec) return;
@@ -1377,7 +1450,7 @@ https://youtube.com/watch?v=example123
       const isCustomVer = hasCustomOverride(recipeId);
       const currentMemo = ov.memo || '';
 
-      const activeIngredients = ov.customIngredients || rec.ingredients;
+      const activeIngredients = ov.customIngredients || rec.ingredients || [];
       const activeSteps = ov.customSteps || rec.steps || [];
       const activePrepSteps = ov.customPrepSteps || rec.prepSteps || [];
       const activeCookSteps = ov.customCookSteps || rec.cookSteps || [];
@@ -1386,7 +1459,6 @@ https://youtube.com/watch?v=example123
       const isCooked = state.cookedRecipes.includes(rec.id);
       const isWeekly = state.weeklyPlan.includes(rec.id);
 
-      // 상단 우측 배지/버튼
       document.getElementById('detail-top-right').innerHTML = `
         <span class="text-xs font-bold text-woodDark bg-beige px-3 py-1 rounded-full">${rec.category}</span>
         ${rec.isCustom ? `
@@ -1395,17 +1467,17 @@ https://youtube.com/watch?v=example123
         ` : ''}
       `;
 
-      // 상단 영상 / 출처 버튼
+      // 유튜브 핵심 구간 바로보기 / 외부 출처 바로가기 버튼
       let linkBtnHtml = '';
-      if (!rec.isCustom) {
+      if (!rec.isCustom && rec.youtubeUrl) {
         linkBtnHtml = `
-          <button onclick="openVideoTimestamp('${rec.id}')"
+          <button onclick="openExternalUrl('${rec.youtubeUrl}')"
             class="mt-4 w-full flex items-center justify-between bg-espresso text-cream px-4 py-3.5 rounded-2xl active:scale-[0.98] transition shadow-sm">
             <div class="flex items-center gap-2.5 text-left">
               <span class="w-7 h-7 rounded-full bg-wood flex items-center justify-center text-xs shrink-0">▶</span>
               <div>
                 <p class="text-xs font-bold">유튜브 핵심 구간 바로보기 (${rec.timestamp})</p>
-                <p class="text-[11px] text-cream/75">${rec.videoLabel}</p>
+                <p class="text-[11px] text-cream/75">10분만에 준비하는 집밥 레시피 5가지</p>
               </div>
             </div>
             <svg class="w-4 h-4 text-cream/70 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1415,7 +1487,7 @@ https://youtube.com/watch?v=example123
         `;
       } else if (rec.sourceUrl) {
         linkBtnHtml = `
-          <button onclick="openExternalSource('${rec.sourceUrl}')"
+          <button onclick="openExternalUrl('${rec.sourceUrl}')"
             class="mt-4 w-full flex items-center justify-between bg-espresso text-cream px-4 py-3.5 rounded-2xl active:scale-[0.98] transition shadow-sm">
             <div class="flex items-center gap-2.5 text-left min-w-0">
               <span class="w-7 h-7 rounded-full bg-wood flex items-center justify-center text-xs shrink-0">🔗</span>
@@ -1431,56 +1503,89 @@ https://youtube.com/watch?v=example123
         `;
       }
 
-      // 조리 순서 HTML (밀키트 2단 분리)
-      let stepsHtml = '';
-      if (rec.isMealkit) {
-        stepsHtml = `
-          <div class="space-y-4">
-            <div class="bg-beigeSoft rounded-2xl p-4 border border-warmBorder/70">
-              <div class="flex items-center gap-2 mb-3">
-                <span class="px-2.5 py-0.5 rounded-lg bg-wood text-white text-[11px] font-bold">1</span>
-                <h4 class="text-sm font-bold text-espresso">미리 준비하기 (소분·냉동)</h4>
-              </div>
-              <ol class="space-y-2.5">
-                ${activePrepSteps.map((st, i) => `
-                  <li class="flex gap-2.5 text-sm text-espresso leading-relaxed">
-                    <span class="w-5 h-5 rounded-full bg-white text-woodDark text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
-                    <span>${st}</span>
-                  </li>
-                `).join('')}
-              </ol>
+      // 재료 섹션 (링크 전용 외부 레시피는 생략)
+      let ingredientsSectionHtml = '';
+      if (activeIngredients.length > 0) {
+        ingredientsSectionHtml = `
+          <section>
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="text-base font-bold text-espresso">재료 준비</h3>
+              <span class="text-[11px] text-warmSub">터치하면 체크 표시돼요</span>
             </div>
-
-            <div class="bg-white border border-warmBorder rounded-2xl p-4">
-              <div class="flex items-center gap-2 mb-3">
-                <span class="px-2.5 py-0.5 rounded-lg bg-sage text-white text-[11px] font-bold">2</span>
-                <h4 class="text-sm font-bold text-espresso">먹을 때 조리하기</h4>
-              </div>
-              <ol class="space-y-2.5">
-                ${activeCookSteps.map((st, i) => `
-                  <li class="flex gap-2.5 text-sm text-espresso leading-relaxed">
-                    <span class="w-5 h-5 rounded-full bg-sageLight text-sage text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
-                    <span>${st}</span>
-                  </li>
-                `).join('')}
-              </ol>
+            <div class="bg-white border border-warmBorder/80 rounded-2xl divide-y divide-warmBorder/60">
+              ${activeIngredients.map((ing, idx) => {
+                const checked = !!state.checkedIngredients[`${rec.id}_${idx}`];
+                return `
+                  <button onclick="toggleIngredientCheck('${rec.id}', ${idx})"
+                    class="w-full flex items-center gap-3.5 px-4 py-3.5 text-left active:bg-beigeSoft transition">
+                    <span class="w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition ${checked ? 'bg-sage border-sage text-white' : 'border-warmBorder bg-cream'}">
+                      ${checked ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                    </span>
+                    <span class="text-sm leading-snug ${checked ? 'line-through text-warmSub' : 'text-espresso'}">${ing}</span>
+                  </button>
+                `;
+              }).join('')}
             </div>
-          </div>
-        `;
-      } else {
-        stepsHtml = `
-          <ol class="space-y-3">
-            ${activeSteps.map((st, i) => `
-              <li class="flex gap-3 bg-white border border-warmBorder/80 rounded-2xl p-3.5 text-sm text-espresso leading-relaxed">
-                <span class="w-6 h-6 rounded-full bg-beige text-woodDark text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
-                <span>${st}</span>
-              </li>
-            `).join('')}
-          </ol>
+          </section>
         `;
       }
 
-      // 연결 주방템 섹션 (공식 레시피)
+      // 조리 순서 섹션 (밀키트 2단 분리)
+      let stepsSectionHtml = '';
+      if (rec.isMealkit) {
+        stepsSectionHtml = `
+          <section>
+            <h3 class="text-base font-bold text-espresso mb-2.5">만드는 순서</h3>
+            <div class="space-y-4">
+              <div class="bg-beigeSoft rounded-2xl p-4 border border-warmBorder/70">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-woodDark text-white text-[11px] font-bold">1</span>
+                  <h4 class="text-sm font-bold text-espresso">미리 준비하기 (소분·냉동)</h4>
+                </div>
+                <ol class="space-y-2.5">
+                  ${activePrepSteps.map((st, i) => `
+                    <li class="flex gap-2.5 text-sm text-espresso leading-relaxed">
+                      <span class="w-5 h-5 rounded-full bg-white text-woodDark text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                      <span>${st}</span>
+                    </li>
+                  `).join('')}
+                </ol>
+              </div>
+
+              <div class="bg-white border border-warmBorder rounded-2xl p-4">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-sage text-white text-[11px] font-bold">2</span>
+                  <h4 class="text-sm font-bold text-espresso">먹을 때 조리하기</h4>
+                </div>
+                <ol class="space-y-2.5">
+                  ${activeCookSteps.map((st, i) => `
+                    <li class="flex gap-2.5 text-sm text-espresso leading-relaxed">
+                      <span class="w-5 h-5 rounded-full bg-sageLight text-sage text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                      <span>${st}</span>
+                    </li>
+                  `).join('')}
+                </ol>
+              </div>
+            </div>
+          </section>
+        `;
+      } else if (activeSteps.length > 0) {
+        stepsSectionHtml = `
+          <section>
+            <h3 class="text-base font-bold text-espresso mb-2.5">만드는 순서</h3>
+            <ol class="space-y-3">
+              ${activeSteps.map((st, i) => `
+                <li class="flex gap-3 bg-white border border-warmBorder/80 rounded-2xl p-3.5 text-sm text-espresso leading-relaxed">
+                  <span class="w-6 h-6 rounded-full bg-beige text-woodDark text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                  <span>${st}</span>
+                </li>
+              `).join('')}
+            </ol>
+          </section>
+        `;
+      }
+
+      // 연결 주방템 섹션 + 쿠팡 파트너스 표준 안내 문구
       let kitchenItemsSection = '';
       if (rec.kitchenItemIds && rec.kitchenItemIds.length > 0) {
         const itemsHtml = rec.kitchenItemIds.map(id => {
@@ -1488,13 +1593,13 @@ https://youtube.com/watch?v=example123
           if (!item) return '';
           const itemSaved = state.savedItems.includes(item.id);
           return `
-            <div class="bg-white border border-warmBorder rounded-3xl p-4 space-y-3 shadow-[0_2px_8px_rgba(62,52,44,0.03)]">
+            <div class="bg-white border border-warmBorder rounded-3xl p-4 space-y-3 shadow-[0_2px_8px_rgba(59,47,39,0.03)]">
               <div class="flex items-center gap-3">
                 <div class="w-12 h-12 rounded-2xl bg-beigeSoft flex items-center justify-center text-2xl shrink-0">
                   ${item.emoji}
                 </div>
                 <div>
-                  <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold mb-1 ${item.badge === '실제 사용' ? 'bg-sageLight text-sage' : 'bg-beige text-woodDark'}">
+                  <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold mb-1 bg-sageLight text-sage">
                     ${item.badge}
                   </span>
                   <h4 class="text-sm font-bold text-espresso leading-snug">${item.name}</h4>
@@ -1503,7 +1608,7 @@ https://youtube.com/watch?v=example123
 
               <div class="space-y-2 text-xs leading-relaxed">
                 <div class="bg-cream rounded-xl p-3">
-                  <span class="font-bold text-woodDark block mb-0.5">쓴 이유 한 줄</span>
+                  <span class="font-bold text-woodDark block mb-0.5">추천 이유</span>
                   <p class="text-espresso">${item.reason}</p>
                 </div>
                 <div class="bg-sageLight/70 rounded-xl p-3">
@@ -1514,8 +1619,8 @@ https://youtube.com/watch?v=example123
 
               <div class="grid grid-cols-2 gap-2 pt-1">
                 <button onclick="toggleSaveItem('${item.id}')"
-                  class="py-2.5 rounded-xl text-xs font-bold border transition active:scale-95 ${itemSaved ? 'bg-wood text-white border-wood' : 'bg-cream text-woodDark border-warmBorder'}">
-                  ${itemSaved ? '주방템 저장됨 ✓' : '+ 주방템 저장'}
+                  class="py-2.5 rounded-xl text-xs font-bold border transition active:scale-95 ${itemSaved ? 'bg-woodDark text-white border-woodDark' : 'bg-cream text-woodDark border-warmBorder'}">
+                  ${itemSaved ? '주방템 저장됨 ✓' : '+ 저장'}
                 </button>
                 <button onclick="openItemLink('${item.id}')"
                   class="py-2.5 rounded-xl text-xs font-bold bg-beige text-espresso active:bg-warmBorder transition">
@@ -1530,9 +1635,12 @@ https://youtube.com/watch?v=example123
           <section>
             <div class="mb-2.5">
               <h3 class="text-base font-bold text-espresso">이 요리를 편하게 해준 도구</h3>
-              <p class="text-xs text-warmSub mt-0.5">꼭 사지 않아도 집에 있는 도구로 대체할 수 있어요</p>
+              <p class="text-xs text-warmSub mt-0.5">집에 있는 도구로 대체할 수 있는 팁도 함께 적어뒀어요</p>
             </div>
             <div class="space-y-3">${itemsHtml}</div>
+            <p class="mt-3 px-1 text-[11px] text-warmSub/90 leading-relaxed">
+              ※ 추후 제휴 링크가 연결될 수 있으며, 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다.
+            </p>
           </section>
         `;
       }
@@ -1541,8 +1649,8 @@ https://youtube.com/watch?v=example123
         <!-- 상단 히어로 -->
         <div class="bg-gradient-to-br ${rec.accentBg} px-5 pt-6 pb-6">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-5xl leading-none">${rec.icon}</span>
-            ${rec.isCustom ? '<span class="px-2.5 py-1 rounded-full bg-white/85 text-[11px] font-bold text-woodDark">직접 추가한 레시피</span>' : ''}
+            <span class="text-5xl leading-none">${rec.emoji}</span>
+            ${rec.isCustom ? `<span class="px-2.5 py-1 rounded-full bg-white/85 text-[11px] font-bold text-woodDark">${rec.isLinkOnly ? '링크 저장' : '직접 추가'}</span>` : ''}
           </div>
           <h2 class="text-xl font-bold text-espresso leading-snug">${rec.title}</h2>
           <p class="text-xs text-espresso/80 mt-1.5 leading-relaxed">${rec.summary}</p>
@@ -1553,11 +1661,11 @@ https://youtube.com/watch?v=example123
           <!-- 요약 바 -->
           <div class="grid grid-cols-3 gap-2 bg-white border border-warmBorder rounded-2xl p-3 text-center">
             <div>
-              <span class="block text-[10px] text-warmSub">조리 시간</span>
+              <span class="block text-[10px] text-warmSub">소요 시간</span>
               <span class="block text-xs font-bold text-espresso mt-0.5">${rec.time}</span>
             </div>
             <div class="border-x border-warmBorder/80">
-              <span class="block text-[10px] text-warmSub">보관법</span>
+              <span class="block text-[10px] text-warmSub">보관 / 팁</span>
               <span class="block text-xs font-bold text-espresso mt-0.5">${rec.storage}</span>
             </div>
             <div>
@@ -1566,21 +1674,21 @@ https://youtube.com/watch?v=example123
             </div>
           </div>
 
-          <!-- [신규 기능 A] 나만의 살림 메모 & 내 버전 수정 -->
+          <!-- 나만의 메모 & 내 버전 수정 -->
           <section class="bg-beigeSoft/90 border border-warmBorder rounded-3xl p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-sm font-bold text-espresso flex items-center gap-1.5">
-                <span>✍️</span> 나만의 살림 메모 / 입맛 수정
+                <span>✍️</span> 나만의 메모 & 입맛 수정
               </h3>
-              ${isCustomVer ? '<span class="px-2 py-0.5 rounded-full bg-espresso text-cream text-[10px] font-bold">내 버전 적용중</span>' : ''}
+              ${isCustomVer ? '<span class="px-2 py-0.5 rounded-full bg-espresso text-cream text-[10px] font-bold">내 버전</span>' : ''}
             </div>
 
             <div class="flex gap-2">
               <input id="detail-memo-input" type="text" value="${currentMemo.replace(/"/g, '&quot;')}"
-                placeholder="예: 간장 1스푼 줄이기, 브로콜리 대신 아스파라거스"
-                class="flex-1 bg-white border border-warmBorder rounded-xl px-3 py-2.5 text-xs text-espresso placeholder:text-warmSub/70 focus:outline-none focus:border-wood" />
+                placeholder="예: 간장 조금 줄이기, 아이용은 청양고추 빼기"
+                class="flex-1 bg-white border border-warmBorder rounded-xl px-3 py-2.5 text-xs text-espresso placeholder:text-warmSub/70 focus:outline-none focus:border-woodDark" />
               <button onclick="saveQuickMemo('${rec.id}')"
-                class="shrink-0 px-3.5 py-2.5 rounded-xl bg-wood text-white text-xs font-bold active:bg-woodDark transition">
+                class="shrink-0 px-3.5 py-2.5 rounded-xl bg-woodDark text-white text-xs font-bold active:opacity-90 transition">
                 저장
               </button>
             </div>
@@ -1601,48 +1709,21 @@ https://youtube.com/watch?v=example123
             ` : ''}
           </section>
 
-          <!-- 재료 체크리스트 -->
-          <section>
-            <div class="flex items-center justify-between mb-2.5">
-              <h3 class="text-base font-bold text-espresso">재료 준비</h3>
-              <span class="text-[11px] text-warmSub">꺼내면서 터치해 체크하세요</span>
-            </div>
-            <div class="bg-white border border-warmBorder/80 rounded-2xl divide-y divide-warmBorder/60">
-              ${activeIngredients.map((ing, idx) => {
-                const checked = !!state.checkedIngredients[`${rec.id}_${idx}`];
-                return `
-                  <button onclick="toggleIngredientCheck('${rec.id}', ${idx})"
-                    class="w-full flex items-center gap-3.5 px-4 py-3.5 text-left active:bg-beigeSoft transition">
-                    <span class="w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition ${checked ? 'bg-sage border-sage text-white' : 'border-warmBorder bg-cream'}">
-                      ${checked ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
-                    </span>
-                    <span class="text-sm ${checked ? 'line-through text-warmSub' : 'text-espresso'}">${ing}</span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          </section>
-
-          <!-- 조리 순서 -->
-          <section>
-            <h3 class="text-base font-bold text-espresso mb-2.5">만드는 순서</h3>
-            ${stepsHtml}
-          </section>
-
-          <!-- 연결 주방템 -->
+          ${ingredientsSectionHtml}
+          ${stepsSectionHtml}
           ${kitchenItemsSection}
         </div>
       `;
 
-      // 상세 하단 고정 액션 바 (큰 버튼 3개)
+      // 상세 하단 고정 액션 바
       document.getElementById('detail-bottom-bar').innerHTML = `
         <div class="grid grid-cols-3 gap-2">
           <button onclick="toggleSaveRecipe('${rec.id}')"
-            class="py-3.5 rounded-2xl text-xs font-bold border transition active:scale-95 ${isSaved ? 'bg-wood text-white border-wood' : 'bg-white text-espresso border-warmBorder'}">
+            class="py-3.5 rounded-2xl text-xs font-bold border transition active:scale-95 ${isSaved ? 'bg-woodDark text-white border-woodDark' : 'bg-white text-espresso border-warmBorder'}">
             ${isSaved ? '내 주방 담김' : '내 주방 담기'}
           </button>
           <button onclick="toggleWeeklyRecipe('${rec.id}')"
-            class="py-3.5 rounded-2xl text-xs font-bold border transition active:scale-95 ${isWeekly ? 'bg-beige text-woodDark border-wood/40' : 'bg-white text-espresso border-warmBorder'}">
+            class="py-3.5 rounded-2xl text-xs font-bold border transition active:scale-95 ${isWeekly ? 'bg-beige text-woodDark border-wood/50' : 'bg-white text-espresso border-warmBorder'}">
             ${isWeekly ? '이번 주 담김' : '이번 주 집밥'}
           </button>
           <button onclick="toggleCookedRecipe('${rec.id}')"
@@ -1653,7 +1734,7 @@ https://youtube.com/watch?v=example123
       `;
     }
 
-    /* --- 10-3. 내 주방 탭 --- */
+    /* --- 11-3. 내 주방 탭 --- */
     function buildKitchenScreen() {
       const savedList = getAllRecipes().filter(r => state.savedRecipes.includes(r.id));
       const uncookedList = savedList.filter(r => !state.cookedRecipes.includes(r.id));
@@ -1664,7 +1745,7 @@ https://youtube.com/watch?v=example123
       if (state.kitchenSubTab === 'uncooked') {
         contentHtml = uncookedList.length > 0
           ? uncookedList.map(rec => buildKitchenRecipeRow(rec, false)).join('')
-          : buildEmptyState('아직 안 해본 레시피가 없어요', '홈에서 담거나 위 버튼으로 외부 레시피를 추가해 보세요', true);
+          : buildEmptyState('아직 안 해본 레시피가 없어요', '홈에서 레시피를 담거나 위 버튼으로 외부 레시피를 추가해 보세요', true);
       } else if (state.kitchenSubTab === 'cooked') {
         contentHtml = cookedList.length > 0
           ? cookedList.map(rec => buildKitchenRecipeRow(rec, true)).join('')
@@ -1677,7 +1758,7 @@ https://youtube.com/watch?v=example123
                   <div class="flex items-center gap-3">
                     <div class="w-11 h-11 rounded-2xl bg-beigeSoft flex items-center justify-center text-xl shrink-0">${item.emoji}</div>
                     <div>
-                      <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold ${item.badge === '실제 사용' ? 'bg-sageLight text-sage' : 'bg-beige text-woodDark'}">${item.badge}</span>
+                      <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold bg-sageLight text-sage">${item.badge}</span>
                       <h4 class="text-sm font-bold text-espresso mt-0.5">${item.name}</h4>
                     </div>
                   </div>
@@ -1692,17 +1773,17 @@ https://youtube.com/watch?v=example123
 
       return `
         <div class="px-5 pt-4 space-y-4">
-          <!-- 눈에 띄는 외부 레시피 복사·추가 버튼 -->
+          <!-- 상단 + 외부 레시피 추가 버튼 -->
           <button onclick="openExternalModal()"
             class="w-full py-4 px-4 rounded-2xl bg-espresso text-cream text-sm font-bold shadow-sm active:scale-[0.99] transition flex items-center justify-center gap-2">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
             </svg>
-            외부 레시피 복사·추가
+            외부 레시피 추가
           </button>
 
           <!-- 3개 필터 탭 -->
-          <div class="grid grid-cols-3 gap-1.5 bg-beige/75 p-1 rounded-2xl">
+          <div class="grid grid-cols-3 gap-1.5 bg-beige/80 p-1 rounded-2xl">
             <button onclick="setKitchenSubTab('uncooked')"
               class="py-2.5 rounded-xl text-xs font-bold transition ${state.kitchenSubTab === 'uncooked' ? 'bg-white text-espresso shadow-xs' : 'text-warmSub'}">
               안 해본 것 (${uncookedList.length})
@@ -1713,7 +1794,7 @@ https://youtube.com/watch?v=example123
             </button>
             <button onclick="setKitchenSubTab('items')"
               class="py-2.5 rounded-xl text-xs font-bold transition ${state.kitchenSubTab === 'items' ? 'bg-white text-woodDark shadow-xs' : 'text-warmSub'}">
-              주방템 (${savedItemList.length})
+              저장한 주방템 (${savedItemList.length})
             </button>
           </div>
 
@@ -1734,12 +1815,12 @@ https://youtube.com/watch?v=example123
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${rec.accentBg} flex items-center justify-center text-2xl shrink-0">
-                ${rec.icon}
+                ${rec.emoji}
               </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="text-[11px] font-bold text-woodDark">${rec.category}</span>
-                  ${rec.isCustom ? '<span class="px-1.5 py-0.5 rounded bg-beige text-[10px] font-bold text-espresso">직접 추가</span>' : ''}
+                  ${rec.isCustom ? `<span class="px-1.5 py-0.5 rounded bg-beige text-[10px] font-bold text-espresso">${rec.isLinkOnly ? '링크 저장' : '직접 추가'}</span>` : ''}
                   ${customVer ? '<span class="px-1.5 py-0.5 rounded bg-espresso text-cream text-[10px] font-bold">내 버전</span>' : ''}
                 </div>
                 <h4 class="text-sm font-bold text-espresso truncate mt-0.5">${rec.title}</h4>
@@ -1759,7 +1840,7 @@ https://youtube.com/watch?v=example123
       `;
     }
 
-    /* --- 10-4. 이번 주 집밥 탭 --- */
+    /* --- 11-4. 이번 주 집밥 탭 --- */
     function buildWeeklyScreen() {
       const plannedList = getAllRecipes().filter(r => state.weeklyPlan.includes(r.id));
       const doneCount = plannedList.filter(r => state.cookedRecipes.includes(r.id)).length;
@@ -1767,7 +1848,7 @@ https://youtube.com/watch?v=example123
       return `
         <div class="px-5 pt-4 space-y-4">
           <!-- 요약 카드 -->
-          <div class="bg-beige/80 rounded-3xl p-4 flex items-center justify-between">
+          <div class="bg-beige/85 rounded-3xl p-4 flex items-center justify-between">
             <div>
               <p class="text-xs font-bold text-woodDark">이번 주 집밥 바구니</p>
               <p class="text-base font-bold text-espresso mt-0.5">
@@ -1779,7 +1860,7 @@ https://youtube.com/watch?v=example123
 
           <!-- 내 주방에서 고르기 버튼 -->
           <button onclick="openWeeklyPicker()"
-            class="w-full py-4 rounded-2xl bg-wood text-white text-sm font-bold shadow-sm active:bg-woodDark active:scale-[0.99] transition flex items-center justify-center gap-2">
+            class="w-full py-4 rounded-2xl bg-woodDark text-white text-sm font-bold shadow-sm active:opacity-90 active:scale-[0.99] transition flex items-center justify-center gap-2">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
             </svg>
@@ -1799,7 +1880,7 @@ https://youtube.com/watch?v=example123
 
                   <div onclick="openRecipeDetail('${rec.id}')" class="flex-1 min-w-0 cursor-pointer">
                     <div class="flex items-center gap-1.5">
-                      <span class="text-xs">${rec.icon}</span>
+                      <span class="text-xs">${rec.emoji}</span>
                       <span class="text-[11px] font-bold text-woodDark">${rec.category}</span>
                       ${rec.isCustom ? '<span class="px-1.5 py-0.5 rounded bg-beige text-[9px] font-bold text-espresso">직접 추가</span>' : ''}
                     </div>
